@@ -69,6 +69,7 @@ a { color: var(--green-ink); }
 /* Sections */
 section { padding: 88px 0; }
 section.soft { background: var(--soft); }
+#official { padding-bottom: 0; }
 .kicker, .card .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-ink); margin: 0 0 10px; }
 h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; }
 .sub { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 40px; }
@@ -224,6 +225,7 @@ footer a { color: var(--muted); }
         <ul class="checks">
           <li>Splits at every mile marker, or anywhere you choose</li>
           <li>Nothing to copy from paper or retype into a spreadsheet</li>
+          <li>Update with the official results after the meet, and keep your splits</li>
           <li>Team scores, top-5 average, and spread</li>
           <li>Two coaches on two phones, merged into one race</li>
           <li>Photo times when runners bunch up at the line</li>
@@ -242,6 +244,22 @@ footer a { color: var(--muted); }
           <li>Rankings by event, gender, and level</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="official">
+  <div class="wrap">
+    <p class="kicker">After the meet</p>
+    <h2>The results site has the official time. Fieldside has the race.</h2>
+    <p class="sub">Official results list finish times and places. Fieldside keeps those and the splits behind them, so your records match the official results and you still see how every race was run.</p>
+    <div class="features">
+      <div class="card reveal"><div class="icon" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg></div>
+        <h3>1. Time it on the course</h3><p>Every runner's splits and finish, recorded as preliminary times while the race is on.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#0b6b3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>2. Update with official results</h3><p>Type in official times and places, or import the meet's results file. Fill only missing times, or replace yours.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3>3. Keep both all season</h3><p>PRs, team scores, and rankings use the official times, and every split stays with the race.</p></div>
     </div>
   </div>
 </section>
