@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldside Track and XC — timing and results for XC and track coaches</title>
-<meta name="description" content="An iPhone app for cross country and track and field coaches: race timing with splits, meet results, PR boards, rankings, and meet entries. Works offline, no account needed.">
+<meta name="description" content="An iPhone app for cross country and track and field coaches: race timing with splits instead of a clipboard, meet results, PR boards, rankings, and meet entries. Works offline, no account needed.">
 <meta property="og:title" content="Fieldside Track and XC">
 <meta property="og:description" content="Race timing, meet results, and PRs for cross country and track coaches. An iPhone app that works offline, with no account needed.">
 <meta property="og:image" content="https://fieldsidetrack.com/brand/fieldside-logo-512.png">
@@ -27,9 +27,9 @@ a { color: var(--green-ink); }
 
 /* Top bar */
 .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 17px; }
-.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 19px; }
+.brand img { width: 40px; height: 40px; border-radius: 9px; }
 .nav nav { display: flex; gap: 22px; font-size: 15px; }
 .nav nav a { color: var(--muted); text-decoration: none; }
 .nav nav a:hover { color: var(--text); }
@@ -153,7 +153,7 @@ footer a { color: var(--muted); }
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="brand/fieldside-logo-120.png" alt="" width="30" height="30">Fieldside</a>
+    <a class="brand" href="index.html"><img src="brand/fieldside-logo-120.png" alt="" width="40" height="40">Fieldside</a>
     <nav>
       <a class="opt" href="#features">Features</a>
       <a class="opt" href="#pricing">Pricing</a>
@@ -168,8 +168,9 @@ footer a { color: var(--muted); }
     <div>
       <span class="eyebrow"><span class="dot"></span>Coming soon to the App Store</span>
       <h1>Every split, every PR, <em>right from the finish line.</em></h1>
-      <p class="lede">Fieldside Track and XC is an iPhone app for cross country and track coaches. Time races and
-        practices, keep every meet result, and turn them into PR boards, rankings, and meet entries.</p>
+      <p class="lede">Fieldside Track and XC is an iPhone app for cross country and track coaches. Leave the
+        clipboard at home: time every runner's splits on your phone, keep every meet result, and turn them into PR
+        boards, rankings, and meet entries.</p>
       <div class="cta">
         <a class="btn light" href="#features">See what it does</a>
         <a class="btn ghost" href="guide.html">Read the coach guide</a>
@@ -197,7 +198,7 @@ footer a { color: var(--muted); }
     <p class="sub">From the starting horn to the season's last PR board, Fieldside keeps the whole team's times in one place.</p>
     <div class="features">
       <div class="card reveal"><div class="icon" style="background:#0b6b3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg></div>
-        <h3>Race timing</h3><p>Time cross country races with splits, start on the horn, and combine timing from two phones.</p></div>
+        <h3>Race timing</h3><p>Time cross country races with splits instead of a stopwatch and clipboard. Start on the horn, and combine timing from two phones.</p></div>
       <div class="card reveal"><div class="icon" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
         <h3>Track &amp; field meets</h3><p>Enter results by event, including relays and field marks, or import a results file.</p></div>
       <div class="card reveal"><div class="icon" style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
@@ -218,10 +219,11 @@ footer a { color: var(--muted); }
       <div class="media reveal"><div class="phone"><img src="shots/results-splits.jpg" alt="Race results with splits for each runner" width="598" height="1300" loading="lazy"></div></div>
       <div class="reveal">
         <p class="kicker">Cross country</p>
-        <h2>Tap MARK as they cross. Name them later.</h2>
-        <p class="sub">Big buttons built for one hand on a windy course. Every split, place, and pace is ready the moment the last runner finishes.</p>
+        <h2>No more splits on paper.</h2>
+        <p class="sub">No stopwatch in one hand and a clipboard in the other, and no typing times in after the meet. Tap MARK as runners pass, name them later, and every split, place, and pace is ready the moment the last runner finishes.</p>
         <ul class="checks">
           <li>Splits at every mile marker, or anywhere you choose</li>
+          <li>Nothing to copy from paper or retype into a spreadsheet</li>
           <li>Team scores, top-5 average, and spread</li>
           <li>Two coaches on two phones, merged into one race</li>
           <li>Photo times when runners bunch up at the line</li>
