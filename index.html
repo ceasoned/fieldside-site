@@ -6,79 +6,328 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldside Track and XC — timing and results for XC and track coaches</title>
-<meta name="description" content="An iPhone app for cross country and track and field coaches: race timing, meet results, PR boards, rankings, and meet entries.">
+<meta name="description" content="An iPhone app for cross country and track and field coaches: race timing with splits, meet results, PR boards, rankings, and meet entries. Works offline, no account needed.">
+<meta property="og:title" content="Fieldside Track and XC">
+<meta property="og:description" content="Race timing, meet results, and PRs for cross country and track coaches. An iPhone app that works offline, with no account needed.">
+<meta property="og:image" content="https://fieldsidetrack.com/brand/fieldside-logo-512.png">
+<meta name="theme-color" content="#0b6b3a">
 <style>
-:root { --green: #0b6b3a; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --bg: #ffffff; }
-@media (prefers-color-scheme: dark) { :root { --green: #4cc38a; --text: #f5f5f7; --muted: #a1a1a6; --line: #38383a; --bg: #1c1c1e; } }
+:root {
+  --green: #0b6b3a; --green-2: #12894c; --green-ink: #0b6b3a; --lime: #b6f09c;
+  --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --bg: #ffffff; --soft: #f5f7f5; --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --green-ink: #4cc38a; --text: #f5f5f7; --muted: #a1a1a6; --line: #333336; --bg: #121214; --soft: #1a1c1b; --card: #1e1f1f; }
+}
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
-main { max-width: 720px; margin: 0 auto; padding: 48px 24px 64px; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
-header a { color: inherit; text-decoration: none; font-weight: 700; font-size: 20px; }
-.mark { width: 36px; height: 36px; border-radius: 9px; display: block; }
-h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
-h2 { font-size: 21px; margin: 36px 0 8px; }
-p, li { color: var(--text); }
-.lede { font-size: 20px; color: var(--muted); margin-top: 0; }
-.muted { color: var(--muted); font-size: 15px; }
-a { color: var(--green); }
-ul { padding-left: 22px; }
-li { margin: 6px 0; }
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 28px 0; }
-.card { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-.card h3 { margin: 0 0 4px; font-size: 17px; }
-.card p { margin: 0; color: var(--muted); font-size: 15px; }
-footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; }
+a { color: var(--green-ink); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 17px; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; }
+.nav nav { display: flex; gap: 22px; font-size: 15px; }
+.nav nav a { color: var(--muted); text-decoration: none; }
+.nav nav a:hover { color: var(--text); }
+@media (max-width: 640px) { .nav nav a.opt { display: none; } }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; color: #fff; background:
+  radial-gradient(1200px 500px at 85% -10%, rgba(182,240,156,.35), transparent 60%),
+  radial-gradient(900px 600px at -10% 110%, rgba(0,0,0,.35), transparent 60%),
+  linear-gradient(160deg, #0e7a43 0%, #0b6b3a 45%, #07472a 100%); }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14;
+  background: repeating-linear-gradient(90deg, transparent 0 118px, rgba(255,255,255,.9) 118px 120px); mask-image: linear-gradient(180deg, transparent, #000 40%, #000 70%, transparent); }
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 0; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); padding: 6px 12px; border-radius: 999px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(182,240,156,.25); }
+.hero h1 { font-size: clamp(38px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -.025em; margin: 20px 0 16px; }
+.hero h1 em { font-style: normal; color: var(--lime); }
+.hero .lede { font-size: 20px; line-height: 1.5; color: rgba(255,255,255,.86); max-width: 520px; margin: 0 0 28px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; padding: 13px 20px; border-radius: 12px; text-decoration: none; }
+.btn.light { background: #fff; color: #0b6b3a; }
+.btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.4); }
+.btn:hover { filter: brightness(.96); }
+.hero .note { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,.7); }
+.stats { display: flex; gap: 28px; margin: 36px 0 56px; }
+.stats b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: rgba(255,255,255,.72); }
+
+/* Phones */
+.phones { position: relative; height: 600px; }
+.phone { position: absolute; width: 232px; border-radius: 42px; padding: 8px; background: #0d0f0e; box-shadow: 0 40px 80px -20px rgba(0,0,0,.55), inset 0 0 0 2px #2a2d2b; }
+/* The whole screenshot at the iPhone's own shape (1320 × 2868), never cropped or squeezed. */
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: 34px; }
+.phone.a { right: 160px; top: 24px; transform: rotate(-4deg); }
+.phone.b { right: 0; top: 70px; transform: rotate(5deg); }
+
+/* Sections */
+section { padding: 88px 0; }
+section.soft { background: var(--soft); }
+.kicker, .card .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-ink); margin: 0 0 10px; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; }
+.sub { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 40px; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(11,107,58,.45); }
+.icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: #fff; }
+.icon svg { width: 24px; height: 24px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+/* Showcase */
+.show { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.show + .show { margin-top: 88px; }
+.show.flip .media { order: 2; }
+.media { display: flex; justify-content: center; }
+.media .phone { position: relative; width: 250px; transform: none; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35), inset 0 0 0 2px #2a2d2b; }
+.checks { list-style: none; padding: 0; margin: 20px 0 0; }
+.checks li { position: relative; padding-left: 30px; margin: 10px 0; }
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+
+/* Pricing */
+.price { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 820px; }
+.plan { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 28px; }
+.plan.main { border: 2px solid var(--green); position: relative; }
+.plan .tag { position: absolute; top: -12px; left: 24px; background: var(--green); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .03em; }
+.plan h3 { margin: 0 0 4px; font-size: 18px; }
+.plan .amount { color: var(--text); font-size: 40px; font-weight: 800; letter-spacing: -.02em; margin: 8px 0 0; }
+.amount small { font-size: 16px; font-weight: 500; color: var(--muted); }
+.plan p { color: var(--muted); font-size: 15.5px; margin: 6px 0 0; }
+.free { margin-top: 22px; color: var(--muted); font-size: 15.5px; max-width: 820px; }
+
+/* Privacy band */
+.band { border-radius: 24px; padding: 40px; color: #fff; background: linear-gradient(135deg, #0b6b3a, #07472a); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.band h3 { margin: 0 0 6px; font-size: 19px; }
+.band p { margin: 0; color: rgba(255,255,255,.82); font-size: 15.5px; }
+.band a { color: var(--lime); }
+
+/* Google section */
+.google > * { max-width: 780px; }
+.google li { margin: 10px 0; color: var(--text); }
+code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+
+/* Guide + contact */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.split .card { padding: 28px; }
+.split .card a.btn { margin-top: 16px; background: var(--green); color: #fff; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--muted); }
+
+/* Gentle reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; }
+  .phones { height: 500px; max-width: 420px; margin: 0 auto; width: 100%; }
+  .phone { width: 200px; }
+  .phone.a { right: auto; left: 0; }
+  .features { grid-template-columns: 1fr 1fr; }
+  .show, .price, .split { grid-template-columns: 1fr; }
+  .show.flip .media { order: 0; }
+  .band { grid-template-columns: 1fr; padding: 28px; }
+  section { padding: 64px 0; }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; }
+  .stats { gap: 20px; }
+  .phone { width: 165px; }
+  .phone.a { transform: rotate(-3deg); }
+  .phone.b { transform: rotate(3deg); right: 4px; }
+  .phones { height: 420px; }
+}
 </style>
 </head>
 <body>
-<main>
-<header><img class="mark" src="brand/fieldside-logo-120.png" alt="" width="36" height="36"><a href="index.html">Fieldside Track and XC</a></header>
 
-<h1>Timing and results for cross country and track coaches.</h1>
-<p class="lede">Fieldside Track and XC is an iPhone app that times races and practices, keeps every meet result, and turns
-them into PR boards, rankings, and meet entries.</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="brand/fieldside-logo-120.png" alt="" width="30" height="30">Fieldside</a>
+    <nav>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#pricing">Pricing</a>
+      <a href="guide.html">Coach Guide</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
 
-<div class="features">
-  <div class="card"><h3>Race timing</h3><p>Time cross country races with splits, start on the horn, and combine timing from two phones.</p></div>
-  <div class="card"><h3>Track &amp; field meets</h3><p>Enter results by event, including relays and field marks, or import a results file.</p></div>
-  <div class="card"><h3>PR board and rankings</h3><p>Season and all-time PRs for every athlete, and rankings by event and gender.</p></div>
-  <div class="card"><h3>Meet entries</h3><p>Fill each event from the rankings within the meet's entry limits.</p></div>
-  <div class="card"><h3>Practice</h3><p>Time repeats and workouts for the whole group.</p></div>
-  <div class="card"><h3>Excel and Google Sheets</h3><p>Export a season workbook, or keep a Google Sheet up to date for your staff.</p></div>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Coming soon to the App Store</span>
+      <h1>Every split, every PR, <em>right from the finish line.</em></h1>
+      <p class="lede">Fieldside Track and XC is an iPhone app for cross country and track coaches. Time races and
+        practices, keep every meet result, and turn them into PR boards, rankings, and meet entries.</p>
+      <div class="cta">
+        <a class="btn light" href="#features">See what it does</a>
+        <a class="btn ghost" href="guide.html">Read the coach guide</a>
+      </div>
+      <p class="note">Works offline. No account needed. Your team's data stays on your phone.</p>
+      <div class="stats">
+        <div><b>0.01 s</b><span>timing</span></div>
+        <div><b>2 phones</b><span>one race</span></div>
+        <div><b>Offline</b><span>on the course</span></div>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a"><img src="shots/race-live.jpg" alt="" width="598" height="1300"></div>
+      <div class="phone b"><img src="shots/team-score.jpg" alt="" width="598" height="1300"></div>
+    </div>
+  </div>
 </div>
 
-<h2>Your data stays on your phone</h2>
-<p>Fieldside has no accounts, no ads, and no analytics. Your roster and results are stored on your iPhone, and they
-only go somewhere when you export them or turn on Google Sheets sync. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<main>
 
-<h2>How Fieldside uses Google Sheets</h2>
-<p>Google Sheets sync is optional. When a coach turns it on and signs in with Google, Fieldside creates a spreadsheet
-in the coach's own Google Drive and keeps it up to date with the team's PR board, rankings, meet results, and practice
-times, so the coach can share it with their staff, athletes, and parents using Google's own sharing.</p>
-<ul>
-  <li><strong>See and edit only the files Fieldside creates</strong> (<code>drive.file</code>): to create and update the
-    coach's team sheet. Fieldside cannot see anything else in the coach's Drive.</li>
-  <li><strong>See, edit, and create Google Sheets</strong> (<code>spreadsheets</code>), asked for only when an assistant
-    coach connects to the head coach's sheet: so the assistant's app can read the team from the sheet the head coach
-    shared with them and add their results to its Add Results tab. Fieldside opens only the sheet whose link the coach
-    pastes in.</li>
-  <li><strong>Email address</strong>: to show which Google account is connected.</li>
-</ul>
-<p>The app talks directly to Google from the coach's iPhone. Fieldside has no servers, and Google data is never sold,
-shared, or used for ads. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Built for meets and practice</p>
+    <h2>Everything a coach tracks, in one app.</h2>
+    <p class="sub">From the starting horn to the season's last PR board, Fieldside keeps the whole team's times in one place.</p>
+    <div class="features">
+      <div class="card reveal"><div class="icon" style="background:#0b6b3a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6M12 2v3"/></svg></div>
+        <h3>Race timing</h3><p>Time cross country races with splits, start on the horn, and combine timing from two phones.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#e5484d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+        <h3>Track &amp; field meets</h3><p>Enter results by event, including relays and field marks, or import a results file.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#0a84ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3>PR board and rankings</h3><p>Season and all-time PRs for every athlete, and rankings by event and gender.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#bf5af2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+        <h3>Meet entries</h3><p>Fill each event from the rankings within the meet's entry limits.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#ff9f0a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4a1.5 1.5 0 1 0 0-.01"/><path d="M7 21l3-6 3 2v5M10 15l1-5 4 3 3-1M8 10l3-2"/></svg></div>
+        <h3>Practice</h3><p>Time repeats and workouts for the whole group, like 4 × 200m then 2 × 60m.</p></div>
+      <div class="card reveal"><div class="icon" style="background:#30a46c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+        <h3>Excel and Google Sheets</h3><p>Export a season workbook, or keep a Google Sheet up to date for your staff.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Coach guide</h2>
-<p>How to time races and workouts, bring in track meet results, and share Google Sheets with your
-coaches: <a href="guide.html">read the coach guide</a> or <a href="Fieldside-Coach-Guide.pdf">download it as a PDF</a>.</p>
+<section class="soft">
+  <div class="wrap">
+    <div class="show">
+      <div class="media reveal"><div class="phone"><img src="shots/results-splits.jpg" alt="Race results with splits for each runner" width="598" height="1300" loading="lazy"></div></div>
+      <div class="reveal">
+        <p class="kicker">Cross country</p>
+        <h2>Tap MARK as they cross. Name them later.</h2>
+        <p class="sub">Big buttons built for one hand on a windy course. Every split, place, and pace is ready the moment the last runner finishes.</p>
+        <ul class="checks">
+          <li>Splits at every mile marker, or anywhere you choose</li>
+          <li>Team scores, top-5 average, and spread</li>
+          <li>Two coaches on two phones, merged into one race</li>
+          <li>Photo times when runners bunch up at the line</li>
+        </ul>
+      </div>
+    </div>
+    <div class="show flip">
+      <div class="media reveal"><div class="phone"><img src="shots/athlete-progress.jpg" alt="An athlete's times over the season" width="598" height="1300" loading="lazy"></div></div>
+      <div class="reveal">
+        <p class="kicker">Every athlete</p>
+        <h2>See who is getting faster.</h2>
+        <p class="sub">Each runner's season builds into a history of times, PRs, and trends you can share with athletes and parents.</p>
+        <ul class="checks">
+          <li>Season and all-time PRs for every event</li>
+          <li>Progress across meets and courses</li>
+          <li>Rankings by event, gender, and level</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-<h2>Availability</h2>
-<p>Fieldside Track and XC is in beta testing on TestFlight and is coming to the App Store.</p>
+<section id="pricing">
+  <div class="wrap">
+    <p class="kicker">Pricing</p>
+    <h2>A free month, then one simple plan.</h2>
+    <p class="sub">Fieldside is free to download. Timing and results need Fieldside Yearly, and the first month is free.</p>
+    <div class="price">
+      <div class="plan main reveal"><span class="tag">HEAD COACH</span>
+        <h3>Fieldside Yearly</h3>
+        <p class="amount">$24.99 <small>/ year</small></p>
+        <p>First month free. Race and practice timing, meet results, PR boards, rankings, entries, and Google Sheets.</p></div>
+      <div class="plan reveal">
+        <h3>Assistant coaches</h3>
+        <p class="amount">$12.49 <small>/ year</small></p>
+        <p>Half price for assistants who join the head coach's team sheet.</p></div>
+    </div>
+    <p class="free">Setting up your roster, seasons, courses, and meets is always free, so you can get ready before the season starts.</p>
+  </div>
+</section>
 
-<h2>Contact</h2>
-<p><a href="mailto:fieldside-support@googlegroups.com">fieldside-support@googlegroups.com</a></p>
+<section class="soft" id="privacy">
+  <div class="wrap">
+    <div class="band reveal">
+      <div><h3>No accounts</h3><p>Open the app and start timing. There is nothing to sign up for.</p></div>
+      <div><h3>No ads, no analytics</h3><p>Fieldside does not track you or your athletes.</p></div>
+      <div><h3>Your data stays on your phone</h3><p>Your roster and results only go somewhere when you export them or turn on Google Sheets sync. See the <a href="privacy.html">Privacy Policy</a>.</p></div>
+    </div>
+  </div>
+</section>
 
-<footer><p class="muted">Fieldside Track and XC · <a href="guide.html">Coach Guide</a> · <a href="privacy.html">Privacy Policy</a></p></footer>
+<section id="google">
+  <div class="wrap google">
+    <p class="kicker">Google Sheets</p>
+    <h2>How Fieldside uses Google Sheets</h2>
+    <p>Google Sheets sync is optional. When a coach turns it on and signs in with Google, Fieldside creates a spreadsheet
+    in the coach's own Google Drive and keeps it up to date with the team's PR board, rankings, meet results, and practice
+    times, so the coach can share it with their staff, athletes, and parents using Google's own sharing.</p>
+    <ul>
+      <li><strong>See and edit only the files Fieldside creates</strong> (<code>drive.file</code>): to create and update the
+        coach's team sheet. Fieldside cannot see anything else in the coach's Drive.</li>
+      <li><strong>See, edit, and create Google Sheets</strong> (<code>spreadsheets</code>), asked for only when an assistant
+        coach connects to the head coach's sheet: so the assistant's app can read the team from the sheet the head coach
+        shared with them and add their results to its Add Results tab. Fieldside opens only the sheet whose link the coach
+        pastes in.</li>
+      <li><strong>Email address</strong>: to show which Google account is connected.</li>
+    </ul>
+    <p>The app talks directly to Google from the coach's iPhone. Fieldside has no servers, and Google data is never sold,
+    shared, or used for ads. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap split">
+    <div class="card reveal">
+      <p class="kicker">Coach guide</p>
+      <h3 style="font-size:22px;margin:0 0 6px">Learn Fieldside in an evening.</h3>
+      <p>How to time races and workouts, bring in track meet results, and share Google Sheets with your coaches.</p>
+      <a class="btn" href="guide.html">Read the guide</a> &nbsp; <a href="Fieldside-Coach-Guide.pdf">Download the PDF</a>
+    </div>
+    <div class="card reveal">
+      <p class="kicker">Availability and contact</p>
+      <h3 style="font-size:22px;margin:0 0 6px">Coming soon to the App Store.</h3>
+      <p>Fieldside Track and XC is in beta testing on TestFlight. Questions, ideas, or want to try it with your team?</p>
+      <a class="btn" href="mailto:fieldside-support@googlegroups.com">Email us</a>
+      <p style="margin-top:10px;font-size:14px">fieldside-support@googlegroups.com</p>
+    </div>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ceasoned · Fieldside Track and XC</span>
+    <span><a href="guide.html">Coach Guide</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:fieldside-support@googlegroups.com">Support</a></span>
+  </div>
+</footer>
+
+<script>
+  // Fade sections in as they scroll into view; everything stays visible if this doesn't run.
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add('in')); }
+</script>
 </body>
 </html>
